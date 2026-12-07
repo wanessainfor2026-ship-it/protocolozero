@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#07111f" />
+  <title>PROTOCOLO ZERO | A Última Missão</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Protocolo Zero - início">
+      <span class="brand-mark">P<span>0</span></span>
+      <span class="brand-copy"><strong>PROTOCOLO ZERO</strong><small>ARQUIVO DE CONHECIMENTO HUMANO</small></span>
+    </a>
+    <div class="top-status">
+      <span class="online-dot"></span><span>SISTEMA ONLINE</span>
+      <span class="top-divider"></span>
+      <span id="clockLabel">MISSÃO NÃO INICIADA</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section class="game-column">
+      <div class="game-heading">
+        <div>
+          <p class="eyebrow">SIMULAÇÃO DE EXPLORAÇÃO // 2099</p>
+          <h1>A ÚLTIMA <span>MISSÃO</span></h1>
+        </div>
+        <div class="heading-badge"><span class="badge-icon">✦</span><span>PROTOCOLO<br /><b>ATIVO</b></span></div>
+      </div>
+
+      <section class="game-frame" aria-label="Área principal do jogo">
+        <div class="frame-topline">
+          <span><i class="tiny-square"></i> VISUALIZAÇÃO TÁTICA</span>
+          <span id="areaCode">ÁREA 00 // AGUARDANDO</span>
+        </div>
+        <div class="stage-wrap">
+          <canvas id="gameCanvas" width="960" height="560" aria-label="Cenário do jogo. Use as setas ou WASD para mover o personagem e E para interagir."></canvas>
+          <div class="stage-vignette"></div>
+          <div id="stageHUD" class="stage-hud hidden">
+            <div class="stage-hud-left">
+              <div class="hud-chip"><span class="hud-dot"></span><span>EM MISSÃO</span></div>
+              <div class="hud-location"><small>LOCALIZAÇÃO</small><strong id="stageLocation">SETOR GLOBAL</strong></div>
+            </div>
+            <div class="mini-map-wrap">
+              <div class="mini-map-title"><span>RADAR TÁTICO</span><b>● LIVE</b></div>
+              <div class="mini-map" aria-label="Minimapa do setor">
+                <span class="map-grid-line horizontal"></span><span class="map-grid-line vertical"></span>
+                <span class="map-room room-a"></span><span class="map-room room-b"></span>
+                <span id="miniTerminal" class="map-terminal"></span>
+                <span id="miniExit" class="map-exit"></span>
+                <span id="miniPlayer" class="map-player"></span>
+              </div>
+            </div>
+          </div>
+          <div class="stage-bottom-hud hidden" id="stageBottomHUD">
+            <span class="stage-objective-icon">✦</span>
+            <span><small>OBJETIVO DA MISSÃO</small><strong id="stageObjective">Localize o terminal de dados</strong></span>
+            <span class="stage-hud-separator"></span>
+            <span class="stage-xp"><small>PONTUAÇÃO</small><strong id="stageXP">0000 XP</strong></span>
+          </div>
+          <div id="damageFlash" class="damage-flash"></div>
+          <div id="scenePrompt" class="scene-prompt hidden">E <span>INTERAGIR</span></div>
+          <div id="toast" class="toast hidden" role="status"></div>
+          <div id="startScreen" class="screen-overlay start-screen">
+            <div class="start-content">
+              <div class="start-overline"><span></span> TRANSMISSÃO DE EMERGÊNCIA RECEBIDA</div>
+              <div class="start-logo">PROTOCOLO <em>ZERO</em></div>
+              <p class="start-subtitle">O conhecimento é a última linha de defesa.</p>
+              <p class="start-story">Uma inteligência artificial bloqueou os arquivos de conhecimento da humanidade. Explore cinco setores, recupere os dados e enfrente o Núcleo Zero.</p>
+              <button id="startButton" class="primary-button">INICIAR MISSÃO <span>→</span></button>
+              <div class="start-foot">USE WASD OU AS SETAS PARA SE MOVER <b>•</b> E PARA INTERAGIR</div>
+            </div>
+            <div class="hero-figure" aria-hidden="true">
+              <div class="hero-orbit orbit-one"></div><div class="hero-orbit orbit-two"></div>
+              <div class="hero-glow"></div><div class="hero-backpack"></div>
+              <div class="hero-body"><span class="hero-chest-light"></span></div>
+              <div class="hero-head"><span class="hero-visor"></span></div>
+              <div class="hero-arm arm-left"></div><div class="hero-arm arm-right"></div>
+              <div class="hero-leg leg-left"></div><div class="hero-leg leg-right"></div>
+              <div class="hero-platform"></div>
+              <div class="hero-tag">OPERATOR // 001</div>
+            </div>
+          </div>
+          <div id="gameOverScreen" class="screen-overlay result-overlay hidden">
+            <div class="result-card danger-card">
+              <span class="result-symbol">×</span>
+              <p class="eyebrow">CONEXÃO INTERROMPIDA</p>
+              <h2>FIM DE JOGO</h2>
+              <p id="gameOverText">Suas vidas acabaram. O sistema foi bloqueado.</p>
+              <button id="restartButton" class="primary-button">REINICIAR MISSÃO <span>↻</span></button>
+            </div>
+          </div>
+          <div id="victoryScreen" class="screen-overlay result-overlay hidden">
+            <div class="result-card victory-card">
+              <span class="result-symbol">✦</span>
+              <p class="eyebrow">PROTOCOLO RESTAURADO</p>
+              <h2>HUMANIDADE SALVA</h2>
+              <p>O Núcleo Zero foi desativado. Todo o conhecimento voltou a estar acessível.</p>
+              <div class="victory-xp" id="victoryXP">0 XP RECUPERADOS</div>
+              <button id="playAgainButton" class="primary-button">JOGAR NOVAMENTE <span>↻</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="frame-bottomline">
+          <span id="sceneHint">AGUARDANDO INÍCIO DA MISSÃO...</span>
+          <span><i class="signal-bars"><b></b><b></b><b></b><b></b></i> SINAL ESTÁVEL</span>
+        </div>
+      </section>
+
+      <div class="controls-row">
+        <div class="control-item"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd><span>MOVER</span></div>
+        <div class="control-item"><kbd>↑</kbd><kbd>←</kbd><kbd>↓</kbd><kbd>→</kbd><span>MOVER</span></div>
+        <div class="control-item"><kbd>E</kbd><span>INTERAGIR</span></div>
+        <div class="control-item"><kbd>SHIFT</kbd><span>TURBO</span></div>
+        <div class="control-note">Aproxime-se dos terminais e das portas para interagir.</div>
+      </div>
+      <div class="mobile-controls" aria-label="Controles para toque">
+        <div class="dpad">
+          <button data-key="ArrowUp" aria-label="Mover para cima">▲</button>
+          <button data-key="ArrowLeft" aria-label="Mover para esquerda">◀</button>
+          <button data-key="ArrowDown" aria-label="Mover para baixo">▼</button>
+          <button data-key="ArrowRight" aria-label="Mover para direita">▶</button>
+        </div>
+        <button id="mobileInteract" class="interact-button">E<br /><small>USAR</small></button>
+      </div>
+    </section>
+
+    <aside class="sidebar">
+      <section class="panel operator-panel">
+        <div class="panel-header"><span>OPERADOR</span><span class="panel-code">USR_001</span></div>
+        <div class="operator-main">
+          <div class="avatar-frame"><div class="avatar-glow"></div><div class="avatar"><span class="avatar-visor"></span><span class="avatar-body"></span></div></div>
+          <div class="operator-info"><strong>ÚLTIMO OPERADOR</strong><small>CLASSE // EXPLORADOR</small><div class="rank-line"><span>NÍVEL 01</span><span id="xpLabel">0 XP</span></div><div class="xp-track"><div id="xpBar"></div></div></div>
+        </div>
+        <div class="life-row"><span>INTEGRIDADE</span><div id="lives" class="hearts" aria-label="5 vidas">♥ ♥ ♥ ♥ ♥</div></div>
+      </section>
+
+      <section class="panel mission-panel">
+        <div class="panel-header"><span>OBJETIVO ATUAL</span><span class="live-tag">● LIVE</span></div>
+        <div class="sector-number" id="sectorNumber">SETOR 00 / 05</div>
+        <h2 id="sectorTitle">Aguardando missão</h2>
+        <p id="sectorDescription">Inicie a missão para receber as coordenadas do primeiro setor.</p>
+        <div class="mission-progress"><div class="progress-label"><span>ARQUIVOS RECUPERADOS</span><b id="sectorProgressText">0 / 5</b></div><div class="progress-track"><div id="sectorProgressBar"></div></div></div>
+        <div class="objective-box"><span class="objective-icon">⌖</span><div><b id="objectiveTitle">OBJETIVO</b><small id="objectiveText">Aguardando instruções...</small></div></div>
+      </section>
+
+      <section class="panel access-panel">
+        <div class="panel-header"><span>CARTÕES DE ACESSO</span><span class="panel-code">KEYS</span></div>
+        <div class="key-grid" id="keyGrid">
+          <span class="key-slot">01</span><span class="key-slot">02</span><span class="key-slot">03</span><span class="key-slot">04</span><span class="key-slot">05</span>
+        </div>
+        <div class="key-caption" id="keyCaption">0 CHAVES RECUPERADAS</div>
+      </section>
+
+      <section class="panel guide-panel">
+        <div class="panel-header"><span>GUIA DE EXPLORAÇÃO</span><span class="panel-code">HELP</span></div>
+        <div class="guide-line"><span class="guide-icon cyan">⌁</span><p><b>ENCONTRE O TERMINAL</b><small>Aproxime-se do painel holográfico no cenário.</small></p></div>
+        <div class="guide-line"><span class="guide-icon purple">◈</span><p><b>RESPONDA AO DESAFIO</b><small>Acertar recupera dados. Errar custa uma vida.</small></p></div>
+        <div class="guide-line"><span class="guide-icon green">↗</span><p><b>LIBERE A SAÍDA</b><small>Acerte pelo menos 3 das 4 perguntas para abrir a porta.</small></p></div>
+      </section>
+      <div class="sidebar-footer"><span>BUILD 1.1.0 // IMMERSIVE</span><span>FEITO PARA EXPLORAR <b>✦</b></span></div>
+    </aside>
+  </main>
+
+  <div id="quizModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="quizTitle">
+    <div class="modal-backdrop"></div>
+    <section class="quiz-card">
+      <div class="quiz-top"><div><p class="eyebrow" id="quizCategory">DESAFIO DE CONHECIMENTO</p><h2 id="quizTitle">Terminal de dados</h2></div><div class="timer-box"><span>TEMPO</span><strong id="timer">20</strong><small>SEGUNDOS</small></div></div>
+      <div class="quiz-progress"><div id="quizProgressBar"></div></div>
+      <div class="question-meta"><span id="questionCount">PERGUNTA 1 / 4</span><span id="questionDifficulty">NÍVEL FÁCIL</span></div>
+      <h3 id="questionText">Carregando pergunta...</h3>
+      <div id="answerOptions" class="answer-options"></div>
+      <div id="answerFeedback" class="answer-feedback" aria-live="polite"></div>
+      <div class="quiz-bottom"><span id="quizLives">♥ ♥ ♥ ♥ ♥</span><button id="continueButton" class="primary-button" disabled>CONFIRMAR RESPOSTA <span>→</span></button></div>
+    </section>
+  </div>
+
+  <div id="bossModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="bossTitle">
+    <div class="modal-backdrop"></div>
+    <section class="quiz-card boss-card">
+      <div class="boss-alert">⚠ AMEAÇA CRÍTICA DETECTADA</div>
+      <div class="quiz-top"><div><p class="eyebrow">PROTOCOLO DE CONTENÇÃO // BOSS</p><h2 id="bossTitle">NÚCLEO ZERO</h2></div><div class="boss-core">0</div></div>
+      <div class="boss-health-label"><span>BLINDAGEM DA IA</span><b id="bossHealthText">5 / 5</b></div><div class="boss-health-track"><div id="bossHealthBar"></div></div>
+      <div class="timer-line"><span id="bossQuestionCount">DESAFIO 1 / 5</span><span class="boss-timer">TEMPO <b id="bossTimer">20</b>s</span></div>
+      <h3 id="bossQuestionText" class="boss-question">Carregando desafio...</h3>
+      <div id="bossOptions" class="answer-options"></div>
+      <div id="bossFeedback" class="answer-feedback" aria-live="polite"></div>
+      <div class="quiz-bottom"><span id="bossLives">♥ ♥ ♥ ♥ ♥</span><button id="bossContinueButton" class="primary-button" disabled>EXECUTAR AÇÃO <span>→</span></button></div>
+    </section>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
